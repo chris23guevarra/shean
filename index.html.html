@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Something for Shean 💜</title>
+
+<style>
+
+/* GENERAL DESIGN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f7efff;
+    color: #593775;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* FRONT PAGE */
+#frontPage {
+    min-height: 100vh;
+    background: linear-gradient(135deg,
+        #d9b8ff,
+        #f1dcff,
+        #c9a1ed);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.front-content {
+    max-width: 650px;
+    padding: 50px 25px;
+}
+
+.front-content .decoration {
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.front-content h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    color: #683b91;
+    letter-spacing: 3px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.front-content p {
+    font-size: 17px;
+    color: #795695;
+    margin-bottom: 35px;
+}
+
+.main-button {
+    background: #8751b1;
+    color: white;
+    border: none;
+    padding: 15px 32px;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #603783;
+    transform: translateY(-3px);
+}
+
+/* PAGE NAVIGATION */
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 45px 20px;
+    animation: appear 0.6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-title {
+    text-align: center;
+    color: #704398;
+    font-size: 36px;
+    margin: 30px 0;
+}
+
+.back-button {
+    background: #e5d1f7;
+    color: #704398;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* CHOICES PAGE */
+.choices-container {
+    max-width: 850px;
+    margin: 70px auto;
+    text-align: center;
+}
+
+.choices-container h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.choices-container > p {
+    margin-bottom: 40px;
+    color: #9273aa;
+}
+
+.choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.choice-card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 22px;
+    border: 1px solid #ead9fa;
+    box-shadow: 0 8px 25px #8654a51c;
+    transition: 0.3s;
+}
+
+.choice-card:hover {
+    transform: translateY(-7px);
+    background: #f3e8ff;
+}
+
+.choice-card button {
+    background: none;
+    border: none;
+    color: #704398;
+    font-size: 20px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.choice-card span {
+    display: block;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+/* CONTENT BOXES */
+.content-box {
+    max-width: 750px;
+    background: white;
+    margin: 30px auto;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #8654a51c;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.content-box h2 {
+    color: #8751b1;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.content-box p {
+    white-space: pre-line;
+    text-align: center;
+}
+
+/* WHY YOU'RE SPECIAL */
+.reasons {
+    max-width: 700px;
+    margin: 30px auto;
+    display: grid;
+    gap: 18px;
+}
+
+.reason {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 18px;
+    box-shadow: 0 5px 20px #8654a51c;
+}
+
+/* SPECIAL MESSAGE */
+.letter {
+    text-align: left !important;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.signature {
+    text-align: right !important;
+    margin-top: 30px;
+    color: #8751b1;
+    font-style: italic;
+}
+
+/* MEMORIES */
+.memory-container {
+    max-width: 950px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.memory-container > p {
+    margin-bottom: 30px;
+    color: #9273aa;
+}
+
+.add-button {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 2px dashed #8751b1;
+    background: #ead8fb;
+    color: #704398;
+    font-size: 45px;
+    margin: 10px auto 35px;
+    display: block;
+    transition: 0.3s;
+}
+
+.add-button:hover {
+    background: #d7b9f2;
+    transform: scale(1.08);
+}
+
+#photoInput {
+    display: none;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.photo-card {
+    position: relative;
+    background: white;
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #8654a522;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.delete-photo {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #8751b1;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+}
+
+
+/* SUPABASE PHOTO GALLERY ACCESS */
+.auth-panel {
+    max-width: 520px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid #ead9fa;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #8654a51c;
+    text-align: left;
+}
+.auth-panel h2 {
+    color: #8751b1;
+    text-align: center;
+    margin-bottom: 12px;
+}
+.auth-panel input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #d9c3eb;
+    border-radius: 10px;
+    font: inherit;
+}
+.auth-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+.auth-actions button, .gallery-action {
+    background: #8751b1;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 20px;
+}
+.auth-status {
+    margin-top: 12px;
+    text-align: center;
+    color: #704398;
+    overflow-wrap: anywhere;
+}
+.gallery-toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 15px auto;
+}
+#uploadStatus {
+    color: #704398;
+    margin: 10px 0 20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #9878b1;
+    font-size: 14px;
+}
+
+/* ANIMATION */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE DESIGN */
+@media(max-width: 600px) {
+    .choices-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-box {
+        padding: 25px;
+    }
+
+    .page-title {
+        font-size: 29px;
+    }
+
+    .photo-card img {
+        height: 150px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FRONT PAGE -->
+
+<div id="frontPage">
+
+    <div class="front-content">
+
+        <div class="decoration">💜 ✨ 🌷</div>
+
+        <h1>A LITTLE SOMETHING FOR SHEAN</h1>
+
+        <p>
+            A little place filled with appreciation,
+            memories, and friendship.
+        </p>
+
+        <button class="main-button" onclick="showPage('choicesPage')">
+            OPEN YOUR SURPRISE ♡
+        </button>
+
+        <p style="margin-top:35px;">
+            Made with love and friendship 💜
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- CHOICES PAGE -->
+
+<div id="choicesPage" class="page">
+
+    <div class="choices-container">
+
+        <h1>♡ CHOICES ♡</h1>
+
+        <p>There's something special waiting for you.</p>
+
+        <div class="choices-grid">
+
+            <div class="choice-card">
+                <button onclick="showPage('aboutPage')">
+                    <span>🌷</span>
+                    ABOUT SHEAN
+                </button>
+            </div>
+
+            <div class="choice-card">
+                <button onclick="showPage('specialPage')">
+                    <span>🦋</span>
+                    WHY YOU'RE SPECIAL?
+                </button>
+            </div>
+
+            <div class="choice-card">
+                <button onclick="showPage('messagePage')">
+                    <span>💌</span>
+                    A SPECIAL MESSAGE FOR YOU
+                </button>
+            </div>
+
+            <div class="choice-card">
+                <button onclick="showPage('memoriesPage')">
+                    <span>📸</span>
+                    OUR MEMORIES
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT SHEAN -->
+
+<div id="aboutPage" class="page">
+
+    <button class="back-button" onclick="showPage('choicesPage')">
+        ← Back to Choices
+    </button>
+
+    <h1 class="page-title">ABOUT SHEAN 🌷</h1>
+
+    <div class="content-box">
+
+        <h2>A Little About You</h2>
+
+        <p>
+            Shean is kind, cute, adorable, supportive,
+            and always knows how to make me smile.
+
+            She's the kind of friend who stays and listens,
+            who makes my every day brighter.
+
+            Her presence alone can turn an ordinary
+            moment into something worth remembering.
+
+            I'm genuinely lucky to have a friend like her. 💜
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- WHY YOU'RE SPECIAL -->
+
+<div id="specialPage" class="page">
+
+    <button class="back-button" onclick="showPage('choicesPage')">
+        ← Back to Choices
+    </button>
+
+    <h1 class="page-title">WHY YOU'RE SPECIAL? 🦋</h1>
+
+    <div class="reasons">
+
+        <div class="reason">
+            💜 You always make me smile.
+        </div>
+
+        <div class="reason">
+            🌷 You're always there for me.
+        </div>
+
+        <div class="reason">
+            ✨ You are kind to me.
+        </div>
+
+        <div class="reason">
+            🦋 You're just you, and that's enough.
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SPECIAL MESSAGE -->
+
+<div id="messagePage" class="page">
+
+    <button class="back-button" onclick="showPage('choicesPage')">
+        ← Back to Choices
+    </button>
+
+    <h1 class="page-title">A SPECIAL MESSAGE FOR YOU 💌</h1>
+
+    <div class="content-box">
+
+        <h2>To Our Ms. Dean Lister, 💜</h2>
+
+        <p class="letter">
+            No matter how many ups and downs we've been through, I'm genuinely grateful that our paths crossed.
+
+            We've had moments when everything felt right, and moments when we couldn't even bring ourselves to talk because of the grudges and misunderstandings between us.
+
+            But somehow, despite everything, we found our way back to each other.
+
+            I guess that's one of the things I'll always treasure about our friendship.
+
+            We've seen different sides of each other, made mistakes, and learned along the way.
+
+            I don't expect our friendship to be perfect, because I know we'll have disagreements again someday.
+
+            But I hope we never forget how much our friendship means, even during difficult times.
+
+            Thank you for being part of my life and for giving us another chance to create more memories together.
+
+            Wherever life takes us, I hope we never become strangers again.
+
+            And if there's one thing I want you to remember, it's that no matter how much time passes, you'll always have a special place in my story. 💜
+        </p>
+
+        <p class="signature">
+            Always your friend. 💜
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- OUR MEMORIES -->
+
+<div id="memoriesPage" class="page">
+
+    <button class="back-button" onclick="showPage('choicesPage')">
+        ← Back to Choices
+    </button>
+
+    <h1 class="page-title">OUR MEMORIES 📸</h1>
+
+    <div class="memory-container">
+
+        <p>
+            Every picture tells a story.
+            Let's keep our memories here. 💜
+        </p>
+
+        <div class="auth-panel" id="authPanel">
+            <h2>Our Private Memories 💜</h2>
+            <p style="text-align:center;">Sign in with your own account to see and share our photos.</p>
+            <input type="email" id="loginEmail" placeholder="Your email address" autocomplete="username">
+            <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password">
+            <div class="auth-actions">
+                <button type="button" onclick="signIn()">Sign In</button>
+            </div>
+            <p class="auth-status" id="authStatus" aria-live="polite">Please sign in to continue.</p>
+        </div>
+
+        <div id="sharedGalleryArea" style="display:none;">
+            <div class="gallery-toolbar">
+                <button class="add-button" type="button" onclick="document.getElementById('photoInput').click()" aria-label="Upload photos">+</button>
+                <button class="gallery-action" type="button" onclick="signOut()">Sign Out</button>
+            </div>
+            <p id="signedInAs" style="margin-bottom:12px;"></p>
+            <input type="file" id="photoInput" accept="image/*" multiple onchange="addPhotos(event)">
+            <p id="uploadStatus" aria-live="polite"></p>
+            <div class="gallery" id="gallery"></div>
+        </div>
+
+        <p style="margin-top:30px;">
+            More memories, more stories, more moments together. ♡
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>Made especially for Shean 💜</p>
+    <p>A friendship worth keeping forever.</p>
+</footer>
+
+
+<!-- SUPABASE JAVASCRIPT CLIENT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// SWITCH BETWEEN PAGES
+
+function showPage(pageId) {
+
+    document.getElementById("frontPage").style.display = "none";
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+// SUPABASE CONFIGURATION
+// Replace these two placeholders with your own Project URL and Publishable key.
+// Never put a Supabase Secret key or service_role key in this file.
+const SUPABASE_URL = "https://bdhuaamqeeiqeubqsnka.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TaEDXTkHlm3zo-adpGoNzA_E4vEMyfy";
+const STORAGE_BUCKET = "memories";
+
+let supabaseClient = null;
+let currentUser = null;
+let currentPhotos = [];
+
+function setAuthStatus(message) {
+    document.getElementById("authStatus").textContent = message;
+}
+
+function setUploadStatus(message) {
+    document.getElementById("uploadStatus").textContent = message;
+}
+
+function initializeSupabase() {
+    if (!window.supabase || !window.supabase.createClient) {
+        setAuthStatus("Supabase library did not load. Check your internet connection and refresh.");
+        return;
+    }
+
+    if (SUPABASE_URL.includes("PASTE_") || SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")) {
+        setAuthStatus("Website setup is not finished yet. Add your Supabase Project URL and Publishable key in the code.");
+        return;
+    }
+
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+    checkExistingSession();
+}
+
+async function checkExistingSession() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+        setAuthStatus("Could not check your session: " + error.message);
+        return;
+    }
+
+    if (data.session) {
+        currentUser = data.session.user;
+        showSignedInGallery();
+        await loadPhotos();
+    }
+}
+
+async function signIn() {
+    if (!supabaseClient) {
+        setAuthStatus("Supabase is not configured yet. Add your Project URL and Publishable key first.");
+        return;
+    }
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+        setAuthStatus("Please enter both your email and password.");
+        return;
+    }
+
+    setAuthStatus("Signing in...");
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        setAuthStatus("Sign-in failed: " + error.message);
+        return;
+    }
+
+    currentUser = data.user;
+    document.getElementById("loginPassword").value = "";
+    showSignedInGallery();
+    await loadPhotos();
+}
+
+function showSignedInGallery() {
+    document.getElementById("authPanel").style.display = "none";
+    document.getElementById("sharedGalleryArea").style.display = "block";
+    document.getElementById("signedInAs").textContent =
+        "Signed in as " + (currentUser.email || "your account") + " 💜";
+}
+
+async function signOut() {
+    if (!supabaseClient) return;
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        setUploadStatus("Could not sign out: " + error.message);
+        return;
+    }
+
+    currentUser = null;
+    currentPhotos = [];
+    document.getElementById("gallery").innerHTML = "";
+    document.getElementById("sharedGalleryArea").style.display = "none";
+    document.getElementById("authPanel").style.display = "block";
+    setAuthStatus("You have signed out.");
+}
+
+async function loadPhotos() {
+    if (!supabaseClient || !currentUser) return;
+
+    setUploadStatus("Loading shared memories...");
+    document.getElementById("gallery").innerHTML = "";
+
+    const { data, error } = await supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .list("", {
+            limit: 100,
+            sortBy: { column: "created_at", order: "desc" }
+        });
+
+    if (error) {
+        setUploadStatus("Could not load photos: " + error.message);
+        return;
+    }
+
+    currentPhotos = (data || []).filter(item => item.name && item.id);
+
+    if (currentPhotos.length === 0) {
+        setUploadStatus("No photos yet. Upload your first shared memory! 💜");
+        return;
+    }
+
+    for (let index = 0; index < currentPhotos.length; index++) {
+        const photo = currentPhotos[index];
+        const { data: signedData, error: signedError } = await supabaseClient.storage
+            .from(STORAGE_BUCKET)
+            .createSignedUrl(photo.name, 3600);
+
+        if (signedError) {
+            console.error("Could not create photo link:", signedError.message);
+            continue;
+        }
+
+        displayPhoto(signedData.signedUrl, photo.name);
+    }
+
+    setUploadStatus("These memories are shared between your authorized accounts. 💜");
+}
+
+function displayPhoto(photoUrl, photoPath) {
+    const gallery = document.getElementById("gallery");
+
+    const card = document.createElement("div");
+    card.className = "photo-card";
+
+    const image = document.createElement("img");
+    image.src = photoUrl;
+    image.alt = "Our shared memory";
+    image.loading = "lazy";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-photo";
+    deleteButton.innerHTML = "×";
+    deleteButton.title = "Delete this photo";
+    deleteButton.setAttribute("aria-label", "Delete this photo");
+    deleteButton.onclick = function() {
+        deletePhoto(photoPath);
+    };
+
+    card.appendChild(image);
+    card.appendChild(deleteButton);
+    gallery.appendChild(card);
+}
+
+async function addPhotos(event) {
+    if (!supabaseClient || !currentUser) {
+        alert("Please sign in first.");
+        return;
+    }
+
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+
+    for (const file of files) {
+        if (!file.type.startsWith("image/")) {
+            setUploadStatus("Skipped " + file.name + ": please choose image files only.");
+            continue;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            setUploadStatus("Skipped " + file.name + ": maximum file size is 10 MB.");
+            continue;
+        }
+
+        setUploadStatus("Uploading " + file.name + "...");
+
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const filePath = Date.now() + "_" +
+            Math.random().toString(36).slice(2) + "_" + safeName;
+
+        const { error } = await supabaseClient.storage
+            .from(STORAGE_BUCKET)
+            .upload(filePath, file, {
+                cacheControl: "3600",
+                upsert: false,
+                contentType: file.type
+            });
+
+        if (error) {
+            setUploadStatus("Upload failed for " + file.name + ": " + error.message);
+            continue;
+        }
+    }
+
+    event.target.value = "";
+    await loadPhotos();
+}
+
+async function deletePhoto(photoPath) {
+    if (!supabaseClient || !currentUser) return;
+
+    if (!confirm("Are you sure you want to delete this memory? It will disappear for both accounts.")) {
+        return;
+    }
+
+    const { error } = await supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .remove([photoPath]);
+
+    if (error) {
+        setUploadStatus("Could not delete photo: " + error.message);
+        return;
+    }
+
+    await loadPhotos();
+}
+
+// RUN WHEN WEBSITE OPENS
+
+initializeSupabase();
+
+</script>
+
+</body>
+</html>
